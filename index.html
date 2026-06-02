@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Control de Gastos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Control de Gastos</h1>
+
+      <section class="card form-card">
+        <h2 id="form-title">Nuevo gasto</h2>
+        <form id="expense-form">
+          <div class="row">
+            <label for="description">Descripción</label>
+            <input id="description" name="description" type="text" required />
+          </div>
+          <div class="row">
+            <label for="amount">Importe (€)</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0" required />
+          </div>
+          <div class="row">
+            <label for="category">Categoría</label>
+            <select id="category" name="category">
+              <option value="general">General</option>
+              <option value="comida">Comida</option>
+              <option value="transporte">Transporte</option>
+              <option value="ocio">Ocio</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="date">Fecha</label>
+            <input id="date" name="date" type="date" />
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn">Agregar gasto</button>
+            <button type="button" id="clear-form">Limpiar</button>
+            <button type="button" id="cancel-edit" class="hidden">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card summary-card">
+        <h2>Resumen</h2>
+        <div class="totals">
+          <div class="total-item">Total gastos: <div class="big" id="total">0.00 €</div></div>
+          <div class="total-item">Cuenta: <div class="big" id="count">0</div> gastos</div>
+        </div>
+
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Gastos por categoría</h3>
+            <canvas id="chart-categories" aria-label="Gastos por categoría" role="img"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Gastos por mes</h3>
+            <canvas id="chart-months" aria-label="Gastos por mes" role="img"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chart-daily">
+        <h2>Gasto día a día (30 días)</h2>
+        <canvas id="chart-daily" aria-label="Gasto dia a dia" role="img"></canvas>
+      </section>
+
+      <section class="card chart-each">
+        <h2>Gastos individuales</h2>
+        <canvas id="chart-each" aria-label="Gastos individuales" role="img"></canvas>
+      </section>
+
+      <section class="card list-card">
+        <h2>Lista de gastos</h2>
+        <div class="filters">
+          <input id="filter-text" placeholder="Buscar descripción" />
+          <select id="filter-category">
+            <option value="">Todas</option>
+            <option value="general">General</option>
+            <option value="comida">Comida</option>
+            <option value="transporte">Transporte</option>
+            <option value="ocio">Ocio</option>
+          </select>
+        </div>
+        <ul id="expenses-list" class="expenses-list"></ul>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
